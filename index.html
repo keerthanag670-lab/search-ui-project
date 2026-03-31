@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Search Result UI</title>
+<style>
+body {
+  font-family: Arial;
+  background: #f5f5f5;
+  text-align: center;
+}
+
+.search-container {
+  margin-top: 50px;
+}
+
+input {
+  width: 50%;
+  padding: 12px;
+  font-size: 16px;
+}
+
+button {
+  padding: 12px 20px;
+  margin-left: 10px;
+  background: blue;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.results {
+  margin-top: 30px;
+  width: 60%;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+
+.result {
+  background: white;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+
+.title {
+  color: blue;
+  font-size: 18px;
+}
+
+.link {
+  color: green;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Search Engine UI</h1>
+
+<div class="search-container">
+  <input type="text" id="searchInput" placeholder="Search something...">
+  <button onclick="search()">Search</button>
+</div>
+
+<div class="results" id="results"></div>
+
+<script>
+const data = [
+  {title: "Google", link: "https://google.com", desc: "Search anything here"},
+  {title: "YouTube", link: "https://youtube.com", desc: "Watch videos"},
+  {title: "Wikipedia", link: "https://wikipedia.org", desc: "Free knowledge"},
+  {title: "Amazon", link: "https://amazon.in", desc: "Online shopping"},
+  {title: "Instagram", link: "https://instagram.com", desc: "Social media"}
+];
+
+function search() {
+  let input = document.getElementById("searchInput").value.toLowerCase();
+  let resultsDiv = document.getElementById("results");
+  resultsDiv.innerHTML = "";
+
+  let filtered = data.filter(item => 
+    item.title.toLowerCase().includes(input)
+  );
+
+  if(filtered.length === 0) {
+    resultsDiv.innerHTML = "<p>No results found</p>";
+    return;
+  }
+
+  filtered.forEach(item => {
+    resultsDiv.innerHTML += `
+      <div class="result">
+        <div class="title">${item.title}</div>
+        <div class="link">
+  <a href="${item.link}" target="_blank">${item.link}</a>
+</div>
+        <p>${item.desc}</p>
+      </div>
+    `;
+  });
+}
+</script>
+
+</body>
+</html>
